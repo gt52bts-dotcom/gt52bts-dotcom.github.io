@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王冠婷 Cleo Wang — Portfolio</title>
+<meta name="description" content="王冠婷 Cleo Wang | 國立臺灣海洋大學通訊與導航工程學系">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF1F8E;
+    --pink-soft: #FFE5F1;
+    --green: #C8FF1F;
+    --green-soft: #F0FFD0;
+    --black: #1A1A1A;
+    --gray-1: #2A2A2A;
+    --gray-2: #4A4A4A;
+    --gray-3: #8A8A8A;
+    --gray-4: #E8E8E8;
+    --gray-5: #F7F7F7;
+    --white: #FFFFFF;
+    --r-sm: 12px;
+    --r-md: 20px;
+    --r-lg: 28px;
+    --r-xl: 36px;
+    --r-pill: 999px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Quicksand', 'Noto Sans TC', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+    overflow-x: hidden;
+    font-weight: 500;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 1rem; left: 1rem; right: 1rem;
+    padding: 1rem 1.75rem;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--r-pill);
+    border: 2px solid var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+  }
+  nav .logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  nav .logo span { color: var(--pink); }
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  nav ul a {
+    color: var(--black);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--r-pill);
+    transition: all .25s;
+  }
+  nav ul a:hover {
+    background: var(--pink);
+    color: var(--white);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 15%; right: -10%;
+    width: 500px; height: 500px;
+    background: var(--green);
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.3;
+    z-index: -1;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 5%; left: -5%;
+    width: 400px; height: 400px;
+    background: var(--pink);
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.2;
+    z-index: -1;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.1rem;
+    background: var(--black);
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    border-radius: var(--r-pill);
+    animation: fadeUp .7s ease;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .8s ease .1s both;
+  }
+  .hero h1 .name-zh {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 900;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .name-en {
+    color: var(--pink);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--gray-2);
+    max-width: 480px;
+    margin-bottom: 2rem;
+    animation: fadeUp .8s ease .2s both;
+    line-height: 1.8;
+    font-weight: 500;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .8s ease .3s both;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: var(--r-md);
+    border: 2px solid var(--black);
+    box-shadow: 3px 3px 0 var(--black);
+  }
+  .stat .num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    line-height: 1;
+  }
+  .stat .num .unit {
+    color: var(--pink);
+    font-size: 1.2rem;
+  }
+  .stat .label {
+    font-size: 0.72rem;
+    color: var(--gray-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    animation: fadeUp .8s ease .4s both;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.95rem 1.8rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--black);
+    transition: all .25s;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--r-pill);
+  }
+  .btn-primary {
+    background: var(--black);
+    color: var(--white);
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  .btn-primary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--pink);
+  }
+  .btn-outline {
+    background: var(--white);
+    color: var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+  }
+  .btn-outline:hover {
+    background: var(--green);
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--black);
+  }
+
+  /* Hero portrait */
+  .hero-image {
+    position: relative;
+    animation: fadeUp 1s ease .3s both;
+  }
+  .portrait-wrap {
+    position: relative;
+    aspect-ratio: 4/5;
+    max-width: 400px;
+    margin-left: auto;
+  }
+  .portrait-wrap::before {
+    content: '';
+    position: absolute;
+    top: -16px; left: -16px;
+    right: 16px; bottom: 16px;
+    background: var(--green);
+    border-radius: var(--r-xl);
+    z-index: 0;
+  }
+  .portrait-wrap::after {
+    content: '';
+    position: absolute;
+    top: 16px; left: 16px;
+    right: -16px; bottom: -16px;
+    border: 3px solid var(--pink);
+    border-radius: var(--r-xl);
+    z-index: 0;
+  }
+  .portrait {
+    position: relative;
+    width: 100%; height: 100%;
+    background: var(--gray-4);
+    overflow: hidden;
+    z-index: 1;
+    border-radius: var(--r-xl);
+    border: 3px solid var(--black);
+  }
+  .portrait img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+  .portrait-badge {
+    position: absolute;
+    bottom: -16px; right: -16px;
+    background: var(--black);
+    color: var(--green);
+    padding: 0.7rem 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    z-index: 2;
+    letter-spacing: 0.05em;
+    border-radius: var(--r-pill);
+    border: 2px solid var(--green);
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section {
+    padding: 6rem 3rem;
+    position: relative;
+  }
+  .section-label {
+    font-size: 0.82rem;
+    color: var(--pink);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 700;
+    background: var(--pink-soft);
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--r-pill);
+  }
+  .section-label::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--pink);
+    border-radius: 50%;
+  }
+  .section-title {
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    margin-top: 1rem;
+    max-width: 800px;
+  }
+  .section-title .accent { color: var(--pink); }
+  .section-title .hl {
+    background: var(--green);
+    padding: 0 0.25em;
+    border-radius: var(--r-sm);
+  }
+
+  /* ===== ABOUT ===== */
+  .about {
+    background: var(--black);
+    color: var(--white);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    margin: 0 1rem;
+    padding-left: 3rem; padding-right: 3rem;
+  }
+  .about .section-label {
+    color: var(--green);
+    background: rgba(200, 255, 31, 0.15);
+  }
+  .about .section-label::before { background: var(--green); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    color: #DDD;
+    line-height: 1.85;
+    font-weight: 500;
+  }
+  .about-text p + p { margin-top: 1.2rem; }
+  .about-text strong {
+    color: var(--green);
+    font-weight: 700;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .info-card {
+    background: var(--gray-1);
+    padding: 1.5rem;
+    border-radius: var(--r-md);
+    border-left: 4px solid var(--pink);
+    transition: transform .25s;
+  }
+  .info-card:hover { transform: translateY(-4px); }
+  .info-card .label {
+    font-size: 0.7rem;
+    color: var(--gray-3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  .info-card .value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .info-card.green { border-color: var(--green); }
+
+  /* Wrapper for the rounded sections after about */
+  .rounded-section {
+    border-radius: 0 0 var(--r-xl) var(--r-xl);
+    margin: 0 1rem;
+  }
+
+  /* ===== PORTFOLIO ===== */
+  #portfolio { padding-top: 8rem; }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    background: var(--gray-5);
+    padding: 0.5rem;
+    border-radius: var(--r-pill);
+    border: 2px solid var(--black);
+    width: fit-content;
+  }
+  .tab {
+    padding: 0.7rem 1.4rem;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gray-3);
+    cursor: pointer;
+    transition: all .25s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--r-pill);
+  }
+  .tab .tab-num {
+    font-size: 0.7rem;
+    color: var(--gray-3);
+  }
+  .tab:hover { color: var(--black); }
+  .tab.active {
+    color: var(--white);
+    background: var(--black);
+  }
+  .tab.active .tab-num { color: var(--green); }
+
+  .tab-panel { display: none; animation: fadeIn .5s ease; }
+  .tab-panel.active { display: block; }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .project-image {
+    aspect-ratio: 16/10;
+    background: var(--gray-5);
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--black);
+    border-radius: var(--r-lg);
+  }
+  .project-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+  }
+  .project-image:hover img { transform: scale(1.04); }
+  .project-image-stack {
+    display: grid;
+    gap: 1rem;
+  }
+  .project-image-stack .project-image { aspect-ratio: 16/9; }
+
+  .project-content h3 {
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .project-meta {
+    font-size: 0.78rem;
+    color: var(--gray-3);
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-weight: 600;
+  }
+  .project-meta span {
+    background: var(--gray-5);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--gray-4);
+  }
+  .project-desc {
+    font-size: 1rem;
+    color: var(--gray-2);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .project-points {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+  .project-points li {
+    padding: 0.7rem 0;
+    border-bottom: 1px dashed var(--gray-4);
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .project-points li:last-child { border: none; }
+  .project-points li::before {
+    content: '→';
+    color: var(--pink);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tech-tag {
+    padding: 0.4rem 0.9rem;
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: var(--r-pill);
+  }
+  .tech-tag.green {
+    background: var(--green);
+    color: var(--black);
+  }
+  .tech-tag.pink {
+    background: var(--pink);
+    color: var(--white);
+  }
+  .tech-tag.outline {
+    background: var(--white);
+    color: var(--black);
+    border: 2px solid var(--black);
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--white);
+    border: 2px solid var(--black);
+    overflow: hidden;
+    transition: all .3s;
+    border-radius: var(--r-lg);
+  }
+  .cert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+  .cert-card .cert-img {
+    aspect-ratio: 4/3;
+    background: var(--gray-5);
+    overflow: hidden;
+  }
+  .cert-card .cert-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .cert-card .cert-info {
+    padding: 1rem 1.2rem;
+  }
+  .cert-card .cert-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .cert-card .cert-org {
+    font-size: 0.78rem;
+    color: var(--gray-3);
+    font-weight: 600;
+  }
+
+  /* ===== SKILLS ===== */
+  .skills {
+    background: var(--gray-5);
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--white);
+    padding: 2rem;
+    border: 2px solid var(--black);
+    transition: all .3s;
+    position: relative;
+    border-radius: var(--r-lg);
+  }
+  .skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 5px 5px 0 var(--pink);
+  }
+  .skill-card:nth-child(2):hover { box-shadow: 5px 5px 0 var(--green); }
+  .skill-card:nth-child(3):hover { box-shadow: 5px 5px 0 var(--black); }
+
+  .skill-card h4 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .skill-card h4 .icon {
+    width: 38px; height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+    color: var(--green);
+    font-size: 1rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  .skill-list {
+    list-style: none;
+  }
+  .skill-list li {
+    padding: 0.5rem 0;
+    font-size: 0.92rem;
+    color: var(--gray-2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+  }
+  .skill-list li::before {
+    content: '◦';
+    color: var(--pink);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    max-width: 850px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 3px;
+    background: var(--gray-4);
+    border-radius: var(--r-pill);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2rem; top: 6px;
+    width: 18px; height: 18px;
+    background: var(--white);
+    border: 4px solid var(--pink);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .timeline-item.green::before {
+    border-color: var(--green);
+    background: var(--black);
+  }
+  .timeline-card {
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: var(--r-lg);
+    padding: 1.5rem;
+    transition: all .25s;
+  }
+  .timeline-card:hover {
+    transform: translateX(4px);
+    box-shadow: -4px 4px 0 var(--pink);
+  }
+  .timeline-item.green .timeline-card:hover {
+    box-shadow: -4px 4px 0 var(--green);
+  }
+  .timeline-date {
+    font-size: 0.78rem;
+    color: var(--gray-3);
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .timeline-title {
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+  .timeline-org {
+    font-size: 0.9rem;
+    color: var(--pink);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .timeline-desc {
+    font-size: 0.95rem;
+    color: var(--gray-2);
+    line-height: 1.7;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 7rem 3rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    margin: 1rem;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: -30%; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--pink) 0%, transparent 60%);
+    opacity: 0.25;
+    z-index: 0;
+  }
+  .contact-content { position: relative; z-index: 1; }
+  .contact h2 {
+    font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .contact h2 .accent {
+    color: var(--green);
+    font-style: italic;
+  }
+  .contact-desc {
+    font-size: 1.1rem;
+    color: #CCC;
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    font-weight: 500;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    padding: 1rem 1.6rem;
+    background: var(--white);
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: all .25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--r-pill);
+    border: 2px solid var(--white);
+  }
+  .contact-link:hover {
+    background: var(--green);
+    border-color: var(--green);
+    transform: translate(-3px, -3px);
+    box-shadow: 5px 5px 0 var(--pink);
+  }
+  .contact-link svg {
+    width: 18px; height: 18px;
+  }
+
+  footer {
+    padding: 2.5rem 3rem;
+    background: var(--white);
+    color: var(--gray-3);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-weight: 500;
+  }
+  footer .heart { color: var(--pink); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Stagger children inside reveal containers */
+  .stagger-children > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .stagger-children.visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; }
+  .stagger-children.visible > *:nth-child(2) { transition-delay: 0.15s; }
+  .stagger-children.visible > *:nth-child(3) { transition-delay: 0.25s; }
+  .stagger-children.visible > *:nth-child(4) { transition-delay: 0.35s; }
+  .stagger-children.visible > *:nth-child(5) { transition-delay: 0.45s; }
+  .stagger-children.visible > *:nth-child(6) { transition-delay: 0.55s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0.75rem 1.25rem; top: 0.5rem; left: 0.5rem; right: 0.5rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .about, .contact { margin: 0 0.5rem; padding-left: 1.25rem; padding-right: 1.25rem; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.25rem 3rem;
+      gap: 3rem;
+    }
+    .portrait-wrap { margin: 0 auto; max-width: 300px; }
+    .portrait-badge { bottom: -12px; right: -8px; padding: 0.5rem 0.85rem; font-size: 0.7rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .project-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats .stat { padding: 0.75rem 1rem; flex: 1; min-width: 100px; }
+    .hero-stats .stat .num { font-size: 1.4rem; }
+    .tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    .tab { padding: 0.6rem 1rem; font-size: 0.82rem; white-space: nowrap; }
+    .cert-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    footer { padding: 1.5rem 1.25rem; flex-direction: column; }
+    .contact { padding: 5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">cleo<span>.</span>wang</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-tag">AVAILABLE FOR INTERNSHIP / 2026</div>
+    <h1>
+      <span class="name-zh">王冠婷</span>
+      <span class="name-en">Cleo Wang</span>
+    </h1>
+    <p class="hero-desc">
+      通訊工程 × <strong style="color:var(--black)">AI 雲端</strong> × <strong style="color:var(--black)">資安</strong> 跨域學生。<br>
+      把複雜的科學數據,轉化為具研究價值的洞察。
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="num">4.0<span class="unit">/4.0</span></div>
+        <div class="label">GPA</div>
+      </div>
+      <div class="stat">
+        <div class="num">80<span class="unit">萬+</span></div>
+        <div class="label">媒體流量</div>
+      </div>
+      <div class="stat">
+        <div class="num">785</div>
+        <div class="label">TOEIC B2</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#portfolio" class="btn btn-primary">查看作品 →</a>
+      <a href="#contact" class="btn btn-outline">聯絡我</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="portrait-wrap">
+      <div class="portrait">
+        <img src="images/profile.jpg" alt="王冠婷 Cleo Wang">
+      </div>
+      <div class="portrait-badge">NTOU '28</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <div class="section-label">01 / About Me</div>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">跨域工程學生,<br>用工程思維解決問題。</h2>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-2">
+      <p>就讀 <strong>國立臺灣海洋大學通訊與導航工程學系</strong>,在校保持 GPA 4.0 / 4.0 的學術表現。曾於機械與機電工程學系完成一學年的工程訓練,接觸 <strong>SolidWorks 機構設計</strong> 與 <strong>Ansys STK 低軌衛星模擬</strong>。</p>
+      <p>對 AI 與雲端技術充滿好奇心,持有 <strong>Microsoft AI-900</strong> 與 <strong>AWS Cloud Practitioner</strong> 認證,並在英業達校園大使任內,以媒體行銷專案創造 <strong>單支 80 萬流量</strong> 的成績。</p>
+      <p>正在探索如何結合工程背景與分析能力,把科學數據轉化為具研究價值的洞察。</p>
+    </div>
+    <div class="info-grid stagger-children">
+      <div class="info-card">
+        <div class="label">Location</div>
+        <div class="value">台北 · 台灣</div>
+      </div>
+      <div class="info-card green">
+        <div class="label">Education</div>
+        <div class="value">NTOU 通訊系</div>
+      </div>
+      <div class="info-card">
+        <div class="label">Focus</div>
+        <div class="value">AI / 衛星通訊</div>
+      </div>
+      <div class="info-card green">
+        <div class="label">Status</div>
+        <div class="value">在學 · 2028 畢</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal">
+    <div class="section-label">02 / Portfolio</div>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">三個 <span class="accent">代表性</span> 跨域實作。</h2>
+
+  <div class="tabs reveal reveal-delay-2">
+    <button class="tab active" data-tab="0">
+      <span class="tab-num">[01]</span> 衛星通訊
+    </button>
+    <button class="tab" data-tab="1">
+      <span class="tab-num">[02]</span> 資安實作
+    </button>
+    <button class="tab" data-tab="2">
+      <span class="tab-num">[03]</span> AI 雲端
+    </button>
+  </div>
+
+  <div class="tab-panel active">
+    <div class="project-grid reveal reveal-delay-3">
+      <div class="project-image-stack">
+        <div class="project-image">
+          <img src="images/stk.jpg" alt="AWS 雲端架構與 AIS 暗船偵測系統">
+        </div>
+        <div class="project-image">
+          <img src="images/solidworks.jpg" alt="SolidWorks 機構設計">
+        </div>
+      </div>
+      <div class="project-content">
+        <div class="project-meta">
+          <span>學術專案</span>
+          <span>2026.03 — 2026.09</span>
+        </div>
+        <h3>低軌道衛星下高密度<br>AIS 暗船偵測</h3>
+        <p class="project-desc">
+          整合衛星軌道模擬與船舶資料分析,設計 AWS 雲端架構,針對高密度船舶流量下的異常行為提出偵測解方。
+        </p>
+        <ul class="project-points">
+          <li>主責以 Ansys STK 建立低軌衛星模型,模擬對地涵蓋率與通訊時窗</li>
+          <li>設計 AIS 訊號接收情境,應用於高密度船舶流量下的異常行為偵測</li>
+          <li>規劃 AWS 雲端架構(S3 + EC2 + PostgreSQL),建立完整資料管線</li>
+          <li>設計風險評分模型(訊號異常、航速、航跡、敏感區域停留),輸出 0–1 風險分數</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-tag">Ansys STK</span>
+          <span class="tech-tag">AIS</span>
+          <span class="tech-tag green">AWS</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag pink">Python</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel">
+    <div class="project-grid reveal reveal-delay-3">
+      <div>
+        <div class="project-image" style="aspect-ratio: 4/3; background: var(--black); display:flex; align-items:flex-start; padding: 1.5rem;">
+          <div style="font-family: 'Quicksand', monospace; color: var(--green); width: 100%; font-size: 0.85rem; line-height: 1.7; font-weight: 500;">
+            <div style="color: var(--gray-3); margin-bottom: 0.3rem;">$ nmap -sV target.local</div>
+            <div>PORT&nbsp;&nbsp;&nbsp;STATE&nbsp;&nbsp;SERVICE</div>
+            <div>22/tcp&nbsp;&nbsp;open&nbsp;&nbsp;ssh</div>
+            <div>80/tcp&nbsp;&nbsp;open&nbsp;&nbsp;http</div>
+            <div>443/tcp&nbsp;open&nbsp;&nbsp;https</div>
+            <div style="color: var(--gray-3); margin: 0.7rem 0 0.3rem;">$ wireshark capture.pcap</div>
+            <div style="color: var(--pink);">→ analyzing packets...</div>
+            <div style="color: var(--gray-3); margin: 0.7rem 0 0.3rem;">$ ghidra reverse_target.bin</div>
+            <div style="color: var(--pink);">→ x86 disassembly loaded ✓</div>
+            <div style="margin-top: 0.8rem; padding-top: 0.5rem; border-top: 1px dashed var(--gray-2); color: var(--green);">
+              [<span style="color: var(--gray-3);">+</span>] CSP / XSS / SSTI<br>
+              [<span style="color: var(--gray-3);">+</span>] Burp Suite / SQLmap
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-content">
+        <div class="project-meta">
+          <span>社團幹部</span>
+          <span>2025.09 — 2027.06</span>
+        </div>
+        <h3>網路發展學會 IND<br>幹部 · 資安學習</h3>
+        <p class="project-desc">
+          透過社團學習接觸 Web Security、Reverse Engineering、滲透測試與網路流量分析,建立資安基礎概念。
+        </p>
+        <ul class="project-points">
+          <li><strong>Web Security</strong>:接觸 Injection、XSS、CSP、SSTI 漏洞概念與基礎防禦</li>
+          <li><strong>Reverse Engineering</strong>:使用 Ghidra、gdb 進行 X86 組合語言靜態與動態分析</li>
+          <li><strong>網路流量分析</strong>:Wireshark 錄製封包,觀察網路傳輸與系統輸出紀錄</li>
+          <li><strong>滲透測試</strong>:操作 Nmap、Burp Suite、SQLmap,理解攻擊流程</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-tag">Wireshark</span>
+          <span class="tech-tag">Ghidra</span>
+          <span class="tech-tag pink">Burp Suite</span>
+          <span class="tech-tag">Nmap</span>
+          <span class="tech-tag green">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel">
+    <div class="project-grid reveal reveal-delay-3">
+      <div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-img"><img src="images/ai900.jpg" alt="Microsoft AI-900"></div>
+            <div class="cert-info">
+              <div class="cert-name">Azure AI 基本概念</div>
+              <div class="cert-org">Microsoft · AI-900</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-img"><img src="images/aws-cp.jpg" alt="AWS Cloud Practitioner"></div>
+            <div class="cert-info">
+              <div class="cert-name">Cloud Practitioner</div>
+              <div class="cert-org">AWS · Learning Badge</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-content">
+        <div class="project-meta">
+          <span>專業認證 / 工作坊</span>
+          <span>2025 — 2026</span>
+        </div>
+        <h3>AI 雲端技術<br>認證與實務</h3>
+        <p class="project-desc">
+          透過官方認證與業界工作坊,建立 AI 與雲端架構的基礎概念,並嘗試將其應用於跨域專案。
+        </p>
+        <ul class="project-points">
+          <li><strong>AI-900 Microsoft Azure AI 認證</strong>:涵蓋 ML 基礎、電腦視覺、NLP、生成式 AI 概念</li>
+          <li><strong>AWS Cloud Practitioner</strong>:完成 AWS Cloud Quest 學習徽章</li>
+          <li><strong>Microsoft Coding Angels (2025)</strong>:與微軟員工交流,實作 AI Copilot 於多場景的 Prompt 優化</li>
+          <li><strong>Microsoft Azure 技術工作坊</strong>:演練雲端配置、自動化數據管線與 MLOps 邏輯</li>
+        </ul>
+        <div class="tech-stack">
+          <span class="tech-tag">Azure</span>
+          <span class="tech-tag green">AWS</span>
+          <span class="tech-tag">Copilot</span>
+          <span class="tech-tag pink">Prompt Eng.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="reveal">
+    <div class="section-label">03 / Skills</div>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">學習中的 <span class="accent">技術</span> 與工具。</h2>
+  <div class="skills-grid stagger-children">
+    <div class="skill-card">
+      <h4><span class="icon">{ }</span> 程式 / AI</h4>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>C / C++</li>
+        <li>MATLAB</li>
+        <li>GitHub Copilot</li>
+        <li>Prompt Engineering</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4><span class="icon">3D</span> 建模 / 模擬</h4>
+      <ul class="skill-list">
+        <li>SolidWorks</li>
+        <li>Autodesk Inventor</li>
+        <li>Rhino</li>
+        <li>Ansys STK</li>
+        <li>板金設計入門</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4><span class="icon">⌘</span> 雲端 / 資安</h4>
+      <ul class="skill-list">
+        <li>Microsoft Azure</li>
+        <li>AWS</li>
+        <li>Wireshark / Nmap</li>
+        <li>Burp Suite / SQLmap</li>
+        <li>Ghidra / gdb</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">04 / Experience</div>
+  </div>
+  <h2 class="section-title reveal reveal-delay-1">教育 <span class="hl">經歷</span> 與活動。</h2>
+
+  <div class="timeline stagger-children">
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="timeline-date">2025.09 — 2028.06</div>
+        <div class="timeline-title">通訊與導航工程學系 · GPA 4.0 / 4.0</div>
+        <div class="timeline-org">國立臺灣海洋大學 NTOU</div>
+        <div class="timeline-desc">
+          修習訊號與系統、電子、電路、演算法、線性代數、微處理機、運輸通訊原理、巨量資料分析等專業課程。
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item green">
+      <div class="timeline-card">
+        <div class="timeline-date">2026.03 — 2026.09</div>
+        <div class="timeline-title">學術專案 · AIS 暗船偵測</div>
+        <div class="timeline-org">主責 STK 模擬與 AWS 架構規劃</div>
+        <div class="timeline-desc">
+          建立低軌衛星模型,設計 AIS 訊號接收情境與風險評分系統,整合衛星軌道模擬與船舶資料分析。
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="timeline-date">2025.09 — 2026.06</div>
+        <div class="timeline-title">英業達校園大使 · 媒體行銷</div>
+        <div class="timeline-org">Inventec Campus Ambassador</div>
+        <div class="timeline-desc">
+          製作單支 <strong style="color:var(--pink)">流量破 80 萬</strong> 的短影音,協助撰寫《工商時報》新聞稿。與 HR 共同策劃校園徵才線下專案,於徵才季內達成粉絲數 30% 成長。
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item green">
+      <div class="timeline-card">
+        <div class="timeline-date">2025.09 — 2027.06</div>
+        <div class="timeline-title">網路發展學會 IND · 資安幹部</div>
+        <div class="timeline-org">NTOU 學生社團</div>
+        <div class="timeline-desc">
+          接觸 Web Security、Reverse Engineering、滲透測試與網路流量分析,建立資安攻防的基礎觀念。
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="timeline-date">2024.09 — 2025.06</div>
+        <div class="timeline-title">機械與機電工程學系 · GPA 4.0 / 4.0</div>
+        <div class="timeline-org">國立臺灣海洋大學(轉系前)</div>
+        <div class="timeline-desc">
+          完成 SolidWorks 工程繪圖、工廠實習(車床、銑床、斬銷、鋸切)、精密加工與測量、MATLAB 等課程。
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <div class="timeline-date">2022.09 — 2024.06</div>
+        <div class="timeline-title">人文社會科學資優班</div>
+        <div class="timeline-org">台北市立第一女子高級中學</div>
+        <div class="timeline-desc">
+          地理奧林匹亞校代表,以學藝績優獎畢業。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-content">
+    <div class="reveal" style="display: flex; justify-content: center;">
+      <div class="section-label" style="background: rgba(200, 255, 31, 0.15); color: var(--green);">
+        05 / Let's Connect
+      </div>
+    </div>
+    <h2 class="reveal reveal-delay-1">Let's <span class="accent">talk</span>.</h2>
+    <p class="contact-desc reveal reveal-delay-2">
+      正在尋找 2026 年暑期實習機會 — 對 AI、雲端架構、衛星通訊、資料分析領域特別感興趣。
+    </p>
+    <!-- 下方按鈕區：手機號碼已徹底移除 -->
+    <div class="contact-links stagger-children">
+      <!-- Email 連結 -->
+      <a href="mailto:patttracleo@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-10 5L2 7"/>
+        </svg>
+        Email
+      </a>
+      
+      <!-- LinkedIn 連結 -->
+      <a href="https://www.linkedin.com/in/%E5%86%A0%E5%A9%B7-%E7%8E%8B-6a44b228a/" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <!-- Instagram 連結 -->
+      <a href="https://www.instagram.com/_cleo.k/" target="_blank" rel="noopener" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 王冠婷 Cleo Wang · Built with <span class="heart">♥</span> in Taipei</div>
+  <div>Designed & coded by Cleo</div>
+</footer>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = tab.dataset.tab;
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      panels[idx].classList.add('active');
+      // Re-trigger reveal animation on the now-visible panel
+      const visiblePanel = panels[idx];
+      visiblePanel.querySelectorAll('.reveal').forEach(el => {
+        el.classList.remove('visible');
+        // Force reflow then re-add
+        void el.offsetWidth;
+        el.classList.add('visible');
+      });
+    });
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('nav a, .hero-cta a').forEach(link => {
+    link.addEventListener('click', e => {
+      const href = link.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Scroll reveal with IntersectionObserver
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -60px 0px'
+  });
+
+  document.querySelectorAll('.reveal, .stagger-children').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
